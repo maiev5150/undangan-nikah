@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan - Romeo & Juliet</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==================== STYLE UMUM & BACKGROUND SAMA ==================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      /* Background Utama Konsisten untuk Seluruh Halaman */
+      background: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)), 
+                  url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80') center/cover fixed;
+      color: #333333;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Great Vibes', cursive;
+      color: #b8860b;
+    }
+
+    /* ==================== COVER OVERLAY ==================== */
+    #cover {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      /* Menggunakan background yang senada */
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                  url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: #ffffff;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+      padding: 20px;
+    }
+
+    #cover.hide {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-title {
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .cover-names {
+      font-size: 3.5rem;
+      color: #d4af37;
+      margin: 15px 0;
+    }
+
+    .btn-buka {
+      margin-top: 25px;
+      padding: 12px 35px;
+      background-color: #d4af37;
+      color: #ffffff;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .btn-buka:hover {
+      background-color: #b8860b;
+      transform: scale(1.05);
+    }
+
+    /* ==================== WADAH KONTEN ==================== */
+    .main-container {
+      max-width: 550px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+
+    /* KARTU TERPISAH (SECTIONS) */
+    .section-card {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 20px;
+      padding: 40px 25px;
+      margin-bottom: 35px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      backdrop-filter: blur(5px);
+    }
+
+    /* SECTION 1: ISI UNDANGAN & MEMPELAI */
+    .nama-mempelai {
+      font-size: 2.5rem;
+      margin: 10px 0;
+    }
+
+    .pasangan-wrapper {
+      margin: 20px 0;
+    }
+
+    .orang {
+      margin: 15px 0;
+    }
+
+    .orang h4 {
+      font-size: 1.2rem;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .orang p {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    /* SECTION 2: AKAD & RESEPSI */
+    .acara-box {
+      background: rgba(253, 251, 247, 0.8);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px 0;
+      border: 1px dashed #d4af37;
+    }
+
+    .acara-title {
+      font-size: 1.8rem;
+      margin-bottom: 5px;
+    }
+
+    .btn-map {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 22px;
+      background-color: #b8860b;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+
+    .btn-map:hover {
+      background-color: #8b6508;
+    }
+
+    /* SECTION 3: UCAPAN TERIMA KASIH */
+    .ucapan-text {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .penutup-nama {
+      font-size: 2.8rem;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= COVER UTAMA ================= -->
+  <div id="cover">
+    <p class="cover-title">Undangan Pernikahan</p>
+    <h1 class="cover-names">Romeo & Juliet</h1>
+    <p style="font-size: 0.9rem;">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+    <button class="btn-buka" onclick="bukaUndangan()">Buka Undangan</button>
+  </div>
+
+  <!-- ================= KONTEN UTAMA TERPISAH ================= -->
+  <div class="main-container">
+
+    <!-- BAGIAN 1: ISI UNDANGAN & MEMPELAI -->
+    <div class="section-card">
+      <p style="font-size: 0.8rem; letter-spacing: 1px; color: #777; text-transform: uppercase;">Maha Suci Allah SWT yang menciptakan makhluk-Nya berpasang-pasangan</p>
+      
+      <h2 style="font-size: 2rem; margin-top: 15px;">Undangan Pernikahan</h2>
+      <p style="font-size: 0.9rem; color: #555; margin-top: 10px;">
+        Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i pada acara pernikahan kami:
+      </p>
+
+      <div class="pasangan-wrapper">
+        <div class="orang">
+          <h4>Romeo Montague, S.T.</h4>
+          <p>Putra dari Bapak M. Montague & Ibu N. Montague</p>
+        </div>
+
+        <h3 style="font-size: 2rem; color: #d4af37;">&</h3>
+
+        <div class="orang">
+          <h4>Juliet Capulet, S.E.</h4>
+          <p>Putri dari Bapak C. Capulet & Ibu R. Capulet</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BAGIAN 2: AKAD & RESEPSI -->
+    <div class="section-card">
+      <h2 style="font-size: 2.5rem; margin-bottom: 10px;">Rangkaian Acara</h2>
+      <p style="font-size: 0.85rem; color: #666; margin-bottom: 20px;">Insya Allah acara akan dilaksanakan pada:</p>
+
+      <!-- Sub-Box Akad -->
+      <div class="acara-box">
+        <h3 class="acara-title">Akad Nikah</h3>
+        <p><strong>Sabtu, 24 Oktober 2026</strong></p>
+        <p style="font-size: 0.9rem; margin-top: 5px;">Pukul 08.00 WIB - Selesai</p>
+        <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">Lokasi: Masjid Agung Kota</p>
+      </div>
+
+      <!-- Sub-Box Resepsi -->
+      <div class="acara-box">
+        <h3 class="acara-title">Resepsi Pernikahan</h3>
+        <p><strong>Sabtu, 24 Oktober 2026</strong></p>
+        <p style="font-size: 0.9rem; margin-top: 5px;">Pukul 11.00 WIB - 14.00 WIB</p>
+        <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">Lokasi: Grand Ballroom Hotel Elegance</p>
+      </div>
+
+      <a href="https://maps.google.com" target="_blank" class="btn-map">📍 Lihat Petunjuk Lokasi (Google Maps)</a>
+    </div>
+
+    <!-- BAGIAN 3: UCAPAN TERIMA KASIH -->
+    <div class="section-card">
+      <h2 style="font-size: 2.2rem; margin-bottom: 15px;">Ungkapan Terima Kasih</h2>
+      
+      <p class="ucapan-text">
+        Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kami.
+      </p>
+      
+      <p class="ucapan-text" style="font-style: italic; font-size: 0.85rem; color: #777;">
+        Atas kehadiran dan doa restunya, kami ucapkan terima kasih yang sebesar-besarnya.
+      </p>
+
+      <p style="font-size: 0.85rem; margin-top: 25px; color: #888;">Kami yang berbahagia,</p>
+      <h3 class="penutup-nama">Romeo & Juliet</h3>
+    </div>
+
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    function bukaUndangan() {
+      var cover = document.getElementById('cover');
+      if (cover) {
+        cover.classList.add('hide');
+      }
+    }
+  </script>
+
+</body>
+</html>
